@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LivesFirst ✿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+<style>
+
+:root {
+
+  --cream: #fdf8f0;
+
+  --parchment: #fffdf7;
+
+  --caramel: #c4855a;
+
+  --caramel-dark: #a0673a;
+
+  --espresso: #2c1a0e;
+
+  --espresso2: #4a2c15;
+
+  --brown: #6b4423;
+
+  --brown-light: #8b5a2b;
+
+  --border: #e8d5b7;
+
+  --border-light: #e8c9a0;
+
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--espresso); overflow-x: hidden; line-height: 1.6; }
+
+::-webkit-scrollbar { width: 5px; }
+
+::-webkit-scrollbar-track { background: var(–cream); }
+
+::-webkit-scrollbar-thumb { background: var(–caramel); border-radius: 10px; }
+
+@keyframes floatDot { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-6px) scale(1.1)} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+@keyframes slideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+@keyframes wave { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(2.5)} }
+
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.f1 { animation: fadeUp .8s .0s ease both; }
+
+.f2 { animation: fadeUp .8s .12s ease both; }
+
+.f3 { animation: fadeUp .8s .22s ease both; }
+
+.f4 { animation: fadeUp .8s .32s ease both; }
+
+.f5 { animation: fadeUp .8s .44s ease both; }
+
+/* ── NAV ── */
+
+nav {
+
+position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+
+display: flex; align-items: center; justify-content: space-between;
+
+padding: 0 5vw; height: 66px;
+
+background: rgba(253,248,240,.97); backdrop-filter: blur(20px);
+
+border-bottom: 2px solid var(–border);
+
+}
+
+.nav-logo {
+
+font-family: ‘Playfair Display’, serif; font-weight: 700;
+
+font-size: 1.45rem; color: var(–espresso);
+
+display: flex; align-items: center; gap: 10px; font-style: italic;
+
+text-decoration: none;
+
+}
+
+.nav-logo span { color: var(–caramel); }
+
+.logo-dot {
+
+width: 12px; height: 12px; background: var(–caramel); border-radius: 50%;
+
+animation: floatDot 2.5s ease-in-out infinite; flex-shrink: 0;
+
+box-shadow: 0 0 0 3px rgba(196,133,90,.2);
+
+}
+
+.nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+
+.nav-links a { font-size: .82rem; font-weight: 500; color: var(–brown-light); text-decoration: none; }
+
+.nav-links a:hover { color: var(–caramel); }
+
+.nav-cta {
+
+background: var(–caramel) !important; color: #fff !important;
+
+padding: .48rem 1.2rem !important; border-radius: 100px;
+
+font-weight: 700 !important; font-size: .78rem !important;
+
+box-shadow: 0 3px 12px rgba(196,133,90,.3); letter-spacing: .02em;
+
+}
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+
+.hamburger span { display: block; width: 22px; height: 2px; background: var(–espresso); border-radius: 2px; transition: all .3s; }
+
+/* ── HERO ── */
+
+#hero {
+
+min-height: 100vh; display: flex; align-items: center;
+
+padding: 100px 5vw 60px; position: relative; overflow: hidden;
+
+background: linear-gradient(135deg, #fdf8f0 0%, #fef3e2 50%, #fdf0e8 100%);
+
+}
+
+.hero-blob1 {
+
+position: absolute; top: 8%; right: 5%; width: 300px; height: 300px;
+
+border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
+
+background: rgba(196,133,90,.07); animation: spin 20s linear infinite;
+
+}
+
+.hero-blob2 {
+
+position: absolute; bottom: 10%; left: 3%; width: 200px; height: 200px;
+
+border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+
+background: rgba(200,160,100,.06);
+
+}
+
+.hero-dots {
+
+position: absolute; inset: 0; opacity: .4;
+
+background-image: radial-gradient(var(–caramel) 1px, transparent 1px);
+
+background-size: 28px 28px;
+
+}
+
+.hero-inner { position: relative; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+.hero-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+
+.hero-eyebrow-line { height: 1px; width: 40px; background: var(–caramel); }
+
+.hero-eyebrow-text { font-family: ‘Satisfy’, cursive; font-size: 1rem; color: var(–caramel); letter-spacing: .04em; }
+
+.hero-heading {
+
+font-family: ‘Playfair Display’, serif;
+
+font-size: clamp(2.8rem, 7vw, 5.8rem);
+
+line-height: 1.0; letter-spacing: -.02em;
+
+margin-bottom: 1.5rem; max-width: 820px; color: var(–espresso);
+
+}
+
+.hero-heading em { color: var(–caramel); font-style: italic; }
+
+.hero-sub { font-size: clamp(1rem,1.5vw,1.1rem); color: var(–brown); max-width: 500px; line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+
+.btn-primary {
+
+background: linear-gradient(135deg, var(–caramel), var(–caramel-dark));
+
+color: #fff; padding: .9rem 2.1rem; border-radius: 100px;
+
+font-weight: 700; font-size: .95rem; border: none; cursor: pointer;
+
+box-shadow: 0 6px 20px rgba(196,133,90,.35);
+
+font-family: ‘DM Sans’, sans-serif; letter-spacing: .01em; text-decoration: none;
+
+display: inline-block; transition: transform .2s, box-shadow .2s;
+
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(196,133,90,.45); }
+
+.btn-secondary {
+
+background: transparent; color: var(–espresso);
+
+padding: .9rem 2.1rem; border-radius: 100px; font-weight: 600;
+
+font-size: .95rem; text-decoration: none; border: 2px solid var(–caramel);
+
+transition: background .2s; display: inline-block;
+
+}
+
+.btn-secondary:hover { background: rgba(196,133,90,.08); }
+
+.hero-socials { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+.hero-socials span { font-size: .78rem; color: var(–brown-light); font-weight: 500; }
+
+.social-pill {
+
+display: inline-flex; align-items: center; gap: 5px;
+
+background: var(–parchment); border: 1.5px solid var(–border);
+
+padding: .35rem .9rem; border-radius: 100px;
+
+font-size: .76rem; font-weight: 600; color: var(–espresso);
+
+text-decoration: none; transition: background .2s;
+
+}
+
+.social-pill:hover { background: #f5e6d3; }
+
+.hero-stats { display: flex; gap: 3.5rem; flex-wrap: wrap; }
+
+.stat-num { font-family: ‘Playfair Display’, serif; font-size: 2.2rem; font-weight: 700; color: var(–caramel); display: block; line-height: 1.1; }
+
+.stat-label { font-size: .72rem; color: var(–brown-light); font-weight: 500; display: block; margin-top: .25rem; }
+
+/* ── SECTION SHARED ── */
+
+section { padding: 80px 5vw; }
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-stamp { font-family: ‘Satisfy’, cursive; font-size: 1.1rem; color: var(–caramel); margin-bottom: .5rem; display: block; }
+
+/* ── ARTICLES ── */
+
+#articles { background: var(–espresso); position: relative; overflow: hidden; }
+
+.articles-dots { position: absolute; inset: 0; opacity: .04; background-image: radial-gradient(#e8c9a0 1px, transparent 1px); background-size: 24px 24px; }
+
+.articles-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(–cream); line-height: 1.15; letter-spacing: -.02em; margin-bottom: .75rem; }
+
+.articles-sub { color: rgba(253,248,240,.5); margin-bottom: 2.5rem; line-height: 1.7; font-size: .95rem; }
+
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
+
+.tt-card {
+
+position: relative; border-radius: 20px; overflow: hidden;
+
+aspect-ratio: 9/16; display: block; cursor: pointer;
+
+border: 2px solid rgba(255,255,255,.12);
+
+transition: transform .3s, box-shadow .3s;
+
+}
+
+.tt-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+
+.tt-bg { position: absolute; inset: 0; transition: transform .5s; }
+
+.tt-card:hover .tt-bg { transform: scale(1.08); }
+
+.tt-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.1) 65%, transparent); opacity: .8; }
+
+.tt-play {
+
+position: absolute; top: 50%; left: 50%;
+
+transform: translate(-50%,-50%) scale(.75);
+
+width: 52px; height: 52px; background: rgba(255,255,255,.25);
+
+backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,.5);
+
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+
+opacity: 0; transition: opacity .3s, transform .3s;
+
+}
+
+.tt-card:hover .tt-play { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+.tt-tag { position: absolute; top: 10px; right: 10px; border-radius: 100px; padding: .22rem .65rem; font-size: .62rem; font-weight: 700; border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(4px); }
+
+.tt-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); border-radius: 100px; padding: .22rem .65rem; font-size: .63rem; font-weight: 700; color: #fff; }
+
+.tt-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem .9rem 1rem; }
+
+.tt-topic { font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #e8c9a0; display: block; margin-bottom: .35rem; }
+
+.tt-title { font-family: ‘Playfair Display’, serif; font-size: .9rem; font-weight: 600; color: #fff; line-height: 1.35; font-style: italic; }
+
+/* ── PODCAST ── */
+
+#podcast { background: #f5e6d3; border-top: 3px solid var(–border); border-bottom: 3px solid var(–border); text-align: center; }
+
+.podcast-inner { max-width: 680px; margin: 0 auto; }
+
+.podcast-cursive { font-family: ‘Satisfy’, cursive; font-size: 1.2rem; color: var(–caramel); display: block; margin-bottom: .5rem; }
+
+.podcast-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+
+.podcast-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3vw,2.4rem); color: var(–espresso); margin-bottom: .75rem; font-style: italic; }
+
+.podcast-desc { color: var(–brown); font-size: .95rem; line-height: 1.8; margin-bottom: 1rem; }
+
+.podcast-badge { display: inline-flex; align-items: center; gap: 8px; background: var(–espresso); color: #e8c9a0; padding: .7rem 1.5rem; border-radius: 100px; font-size: .85rem; font-weight: 600; }
+
+.podcast-badge strong { color: #fff; }
+
+/* ── RESEARCH ── */
+
+#research { background: var(–cream); }
+
+.research-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.7rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 1rem; color: var(–espresso); }
+
+.research-sub { color: var(–brown); margin-bottom: 2.5rem; line-height: 1.75; max-width: 520px; font-size: .95rem; }
+
+.research-item {
+
+background: var(–parchment); border: 1.5px solid var(–border);
+
+border-radius: 20px; padding: 1.75rem;
+
+transition: transform .25s, box-shadow .25s;
+
+position: relative; overflow: hidden;
+
+display: flex; gap: 1.25rem; align-items: flex-start;
+
+margin-bottom: 1rem; cursor: default;
+
+}
+
+.research-item::before { content: ‘’; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(196,133,90,.08), transparent 70%); }
+
+.research-item:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(196,133,90,.1); }
+
+.research-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; border: 1.5px solid var(–border); }
+
+.research-badge { display: inline-block; font-size: .65rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .65rem; border-radius: 6px; margin-bottom: .5rem; }
+
+.research-title { font-family: ‘Playfair Display’, serif; font-weight: 600; font-size: 1rem; margin-bottom: .3rem; color: var(–espresso); }
+
+.research-desc { font-size: .875rem; color: var(–brown); line-height: 1.65; margin-bottom: .5rem; }
+
+.research-meta { font-size: .72rem; color: var(–brown-light); }
+
+/* ── MENTAL HEALTH ── */
+
+#mental-health { background: #f9f2e8; border-top: 2px dashed var(–border); }
+
+.mh-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.7rem); line-height: 1.15; margin-bottom: 1rem; color: var(–espresso); }
+
+.mh-sub { color: var(–brown); margin-bottom: 2.5rem; line-height: 1.75; font-size: .95rem; }
+
+.mh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+
+.mh-card { background: var(–parchment); border: 1.5px solid var(–border); border-radius: 20px; padding: 1.75rem; transition: transform .25s, box-shadow .25s; position: relative; overflow: hidden; }
+
+.mh-card::before { content: ‘’; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(196,133,90,.08), transparent 70%); }
+
+.mh-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(196,133,90,.12); }
+
+.mh-icon { font-size: 2rem; margin-bottom: .85rem; display: block; }
+
+.mh-title { font-family: ‘Playfair Display’, serif; font-weight: 600; font-size: 1rem; margin-bottom: .5rem; color: var(–espresso); }
+
+.mh-desc { font-size: .875rem; color: var(–brown); line-height: 1.72; }
+
+.coping-box { background: var(–parchment); border-radius: 24px; padding: 2.25rem; border: 2px solid var(–border); }
+
+.coping-heading { font-family: ‘Playfair Display’, serif; font-size: 1.5rem; margin-bottom: 1.25rem; color: var(–espresso); }
+
+.coping-item { display: flex; gap: 1rem; align-items: flex-start; padding: .85rem 1.1rem; border-radius: 14px; background: #f9f2e8; border: 1.5px solid var(–border); margin-bottom: .75rem; }
+
+.coping-num { font-family: ‘Playfair Display’, serif; font-weight: 700; color: var(–caramel); flex-shrink: 0; font-size: .95rem; }
+
+.coping-text { font-size: .875rem; line-height: 1.65; color: var(–espresso); }
+
+/* ── FITNESS ── */
+
+#fitness { background: var(–cream); }
+
+.fitness-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.7rem); line-height: 1.15; margin-bottom: 1rem; color: var(–espresso); }
+
+.fitness-sub { color: var(–brown); margin-bottom: 2.5rem; line-height: 1.75; font-size: .95rem; }
+
+.fitness-hero-card {
+
+background: linear-gradient(135deg, var(–espresso), var(–espresso2));
+
+border-radius: 24px; padding: 2.75rem; margin-bottom: 1.5rem;
+
+position: relative; overflow: hidden;
+
+}
+
+.fitness-hero-emoji { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 6rem; opacity: .06; }
+
+.fitness-hero-dots { position: absolute; inset: 0; opacity: .04; background-image: radial-gradient(#e8c9a0 1px, transparent 1px); background-size: 20px 20px; }
+
+.fitness-hero-h { font-family: ‘Playfair Display’, serif; font-size: 1.8rem; color: var(–cream); margin-bottom: .6rem; position: relative; }
+
+.fitness-hero-p { color: rgba(253,248,240,.7); font-size: .9rem; line-height: 1.8; max-width: 500px; position: relative; }
+
+.fitness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2.5rem; }
+
+.fitness-card { background: var(–parchment); border: 1.5px solid var(–border); border-radius: 20px; padding: 1.75rem; transition: transform .25s; position: relative; overflow: hidden; }
+
+.fitness-card::before { content: ‘’; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(196,133,90,.08), transparent 70%); }
+
+.fitness-card:hover { transform: translateY(-3px); }
+
+.fitness-card-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+.fitness-card-title { font-family: ‘Playfair Display’, serif; font-weight: 600; font-size: 1rem; margin-bottom: .5rem; color: var(–espresso); }
+
+.fitness-card-desc { font-size: .875rem; color: var(–brown); line-height: 1.72; }
+
+.myth-box { background: #fef9f0; border: 2px dashed var(–border-light); border-radius: 24px; padding: 2.25rem; }
+
+.myth-heading { font-family: ‘Playfair Display’, serif; font-size: 1.5rem; margin-bottom: 1.25rem; color: var(–espresso); }
+
+.myth-item { display: flex; gap: 1rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(–parchment); border: 1.5px solid var(–border); margin-bottom: .75rem; }
+
+.myth-claim { font-size: .85rem; font-weight: 700; color: #9b2335; text-decoration: line-through; margin-bottom: .3rem; }
+
+.myth-truth { font-size: .85rem; font-weight: 600; color: #2d6a4f; }
+
+/* ── ABOUT ── */
+
+#about { background: #f5e6d3; border-top: 2px dashed var(–border); }
+
+.about-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.7rem); line-height: 1.15; margin-bottom: 1rem; color: var(–espresso); }
+
+.about-sub { color: var(–brown); margin-bottom: 2.5rem; line-height: 1.75; font-size: .95rem; }
+
+.postcard-border { border: 3px solid var(–border); border-radius: 24px; padding: 2.5rem; background: var(–parchment); position: relative; margin-bottom: 2.5rem; }
+
+.postcard-border::after { content: ‘’; position: absolute; inset: 6px; border: 1px dashed var(–border-light); border-radius: 18px; pointer-events: none; }
+
+.mission-cursive { font-family: ‘Satisfy’, cursive; font-size: 1.1rem; color: var(–caramel); display: block; margin-bottom: .75rem; }
+
+.mission-heading { font-family: ‘Playfair Display’, serif; font-size: 1.6rem; color: var(–espresso); margin-bottom: 1rem; }
+
+.mission-text { color: #5a3a1a; font-size: .95rem; line-height: 1.85; }
+
+.team-section-label { font-family: ‘Satisfy’, cursive; font-size: .95rem; color: var(–caramel); margin-bottom: .85rem; display: block; }
+
+.founders-table { background: var(–parchment); border: 2px solid var(–border); border-radius: 18px; overflow: hidden; margin-bottom: 2rem; }
+
+.founder-row { display: grid; grid-template-columns: 1fr 1fr; padding: 1rem 1.5rem; border-bottom: 1.5px dashed var(–border); align-items: center; }
+
+.founder-row:last-child { border-bottom: none; }
+
+.founder-name { font-family: ‘Playfair Display’, serif; font-weight: 600; font-size: .95rem; color: var(–espresso); }
+
+.founder-role { font-size: .82rem; font-weight: 600; color: var(–caramel); }
+
+.name-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+
+.name-tag { background: var(–parchment); border: 1.5px solid var(–border); border-radius: 100px; padding: .4rem 1rem; font-size: .82rem; font-weight: 600; color: #5a3a1a; white-space: nowrap; transition: all .2s; }
+
+.name-tag:hover { background: #f5e6d3; border-color: var(–caramel); }
+
+.name-tag.muted { color: var(–brown); }
+
+/* ── FOLLOW BANNER ── */
+
+.follow-banner { background: linear-gradient(135deg, var(–caramel), var(–caramel-dark)); padding: 60px 5vw; text-align: center; position: relative; overflow: hidden; }
+
+.follow-banner-dots { position: absolute; inset: 0; opacity: .06; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 22px 22px; }
+
+.follow-cursive { font-family: ‘Satisfy’, cursive; font-size: 1.2rem; color: rgba(255,255,255,.8); display: block; margin-bottom: .5rem; position: relative; }
+
+.follow-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3.5vw,2.4rem); color: #fff; margin-bottom: .75rem; position: relative; font-style: italic; }
+
+.follow-sub { color: rgba(255,255,255,.8); font-size: .95rem; margin-bottom: 2rem; position: relative; }
+
+.follow-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; position: relative; }
+
+.follow-btn { display: inline-flex; align-items: center; gap: .6rem; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.4); color: #fff; padding: .75rem 1.6rem; border-radius: 100px; font-weight: 700; font-size: .88rem; text-decoration: none; transition: background .2s; }
+
+.follow-btn:hover { background: rgba(255,255,255,.28); }
+
+/* ── CHATBOT ── */
+
+#chatbot { background: linear-gradient(135deg, var(–espresso), var(–espresso2)); position: relative; overflow: hidden; }
+
+.chatbot-dots { position: absolute; inset: 0; opacity: .04; background-image: radial-gradient(#e8c9a0 1px, transparent 1px); background-size: 24px 24px; }
+
+.chatbot-inner { max-width: 720px; margin: 0 auto; text-align: center; position: relative; }
+
+.chatbot-cursive { font-family: ‘Satisfy’, cursive; font-size: 1.2rem; color: var(–caramel); display: block; margin-bottom: .5rem; }
+
+.chatbot-heading { font-family: ‘Playfair Display’, serif; font-size: clamp(1.8rem,3vw,2.4rem); color: var(–cream); margin-bottom: .75rem; font-style: italic; }
+
+.chatbot-sub { color: rgba(253,248,240,.6); margin-bottom: 2rem; font-size: .95rem; }
+
+.chat-window { background: rgba(253,248,240,.05); backdrop-filter: blur(12px); border: 2px solid rgba(232,197,160,.2); border-radius: 24px; overflow: hidden; }
+
+.chat-messages { height: 300px; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: .85rem; scrollbar-width: thin; }
+
+.msg-bot { background: linear-gradient(135deg,#fffdf7,#fef6eb); border: 1.5px solid var(–border); border-radius: 18px 18px 18px 4px; padding: .85rem 1.1rem; max-width: 82%; align-self: flex-start; box-shadow: 0 2px 8px rgba(196,133,90,.1); }
+
+.msg-user { background: linear-gradient(135deg, var(–caramel), var(–caramel-dark)); border-radius: 18px 18px 4px 18px; padding: .85rem 1.1rem; max-width: 82%; align-self: flex-end; color: #fff; }
+
+.bot-label { font-size: .65rem; font-weight: 800; color: var(–caramel); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; display: block; }
+
+.typing { background: linear-gradient(135deg,#fffdf7,#fef6eb); border: 1.5px solid var(–border); border-radius: 18px 18px 18px 4px; padding: .85rem 1.1rem; max-width: 82%; align-self: flex-start; display: flex; gap: 4px; align-items: center; }
+
+.typing span { width: 6px; height: 6px; background: var(–caramel); border-radius: 50%; animation: wave 1.2s ease-in-out infinite; display: block; }
+
+.typing span:nth-child(2) { animation-delay: .15s; }
+
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid rgba(232,197,160,.15); }
+
+.chip { background: rgba(196,133,90,.15); border: 1px solid rgba(196,133,90,.3); color: rgba(253,248,240,.85); padding: .35rem .85rem; border-radius: 100px; font-size: .73rem; cursor: pointer; font-family: ‘DM Sans’, sans-serif; transition: background .2s; }
+
+.chip:hover { background: rgba(196,133,90,.3); }
+
+.chat-input-row { display: flex; padding: 1rem; gap: .75rem; border-top: 1px solid rgba(232,197,160,.12); background: rgba(0,0,0,.15); }
+
+.chat-input { flex: 1; background: rgba(253,248,240,.1); border: 1.5px solid rgba(196,133,90,.3); border-radius: 100px; padding: .72rem 1.25rem; color: var(–cream); font-size: .875rem; outline: none; font-family: ‘DM Sans’, sans-serif; }
+
+.chat-input::placeholder { color: rgba(253,248,240,.4); }
+
+.chat-send { background: linear-gradient(135deg, var(–caramel), var(–caramel-dark)); color: #fff; border: none; width: 46px; height: 46px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(196,133,90,.4); transition: transform .2s; }
+
+.chat-send:hover { transform: scale(1.08); }
+
+/* ── FOOTER ── */
+
+footer { background: #1a0e05; color: rgba(253,248,240,.45); padding: 3rem 5vw 2rem; }
+
+.footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+
+.footer-logo { font-family: ‘Playfair Display’, serif; font-weight: 700; font-size: 1.45rem; color: var(–cream); display: flex; align-items: center; gap: 10px; margin-bottom: .75rem; font-style: italic; text-decoration: none; }
+
+.footer-logo span { color: var(–caramel); }
+
+.footer-logo-dot { width: 10px; height: 10px; background: var(–caramel); border-radius: 50%; }
+
+.footer-desc { font-size: .85rem; line-height: 1.75; color: rgba(253,248,240,.35); }
+
+.footer-social-links { display: flex; gap: .6rem; margin-top: 1.25rem; }
+
+.footer-social-link { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(253,248,240,.07); border-radius: 8px; color: #e8c9a0; text-decoration: none; border: 1px solid rgba(232,197,160,.15); transition: background .2s; }
+
+.footer-social-link:hover { background: var(–caramel); }
+
+.footer-col-h { font-family: ‘Playfair Display’, serif; font-size: .95rem; font-weight: 600; color: #e8c9a0; margin-bottom: 1rem; }
+
+.footer-link { display: block; color: rgba(253,248,240,.35); text-decoration: none; font-size: .85rem; margin-bottom: .5rem; transition: color .2s; }
+
+.footer-link:hover { color: var(–cream); }
+
+.footer-bottom { border-top: 1px dashed rgba(232,197,160,.15); padding-top: 1.5rem; font-size: .78rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+
+/* ── MODAL ── */
+
+.modal-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(26,14,5,.82); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1.5rem; animation: fadeIn .2s ease; }
+
+.modal-overlay.open { display: flex; }
+
+.modal { background: var(–cream); border-radius: 28px; max-width: 660px; width: 100%; max-height: 88vh; overflow-y: auto; animation: slideUp .4s cubic-bezier(.16,1,.3,1); box-shadow: 0 40px 100px rgba(0,0,0,.5); border: 2px solid var(–border); }
+
+.modal-header { background: linear-gradient(135deg, var(–espresso), var(–espresso2)); border-radius: 26px 26px 0 0; padding: 2.25rem 2.25rem 2rem; position: relative; overflow: hidden; }
+
+.modal-header-dots { position: absolute; inset: 0; opacity: .05; background-image: radial-gradient(#e8c9a0 1px, transparent 1px); background-size: 18px 18px; }
+
+.modal-emoji { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: .08; }
+
+.modal-close { position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(232,197,160,.15); border: 1px solid rgba(232,197,160,.25); color: #e8c9a0; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; font-size: .95rem; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background .2s; }
+
+.modal-close:hover { background: rgba(232,197,160,.3); }
+
+.modal-tag { font-family: ‘Satisfy’, cursive; font-size: 1rem; color: var(–caramel); display: block; margin-bottom: .5rem; position: relative; }
+
+.modal-title { font-family: ‘Playfair Display’, serif; font-size: clamp(1.4rem,3vw,1.9rem); color: var(–cream); line-height: 1.2; margin-bottom: .5rem; position: relative; font-style: italic; }
+
+.modal-meta { font-size: .78rem; color: rgba(253,248,240,.45); position: relative; }
+
+.modal-body { padding: 2rem; }
+
+.article-card { background: var(–parchment); border-radius: 18px; padding: 1.5rem; margin-bottom: 1.25rem; }
+
+.article-card-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+
+.article-icon-box { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+
+.article-num { font-family: ‘Satisfy’, cursive; font-size: .8rem; color: var(–caramel); margin-bottom: .1rem; }
+
+.article-title { font-family: ‘Playfair Display’, serif; font-weight: 600; font-size: 1rem; color: var(–espresso); }
+
+.article-intro { font-size: .875rem; color: var(–brown); line-height: 1.75; margin-bottom: .75rem; }
+
+.warn-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #9b2335; margin-bottom: .5rem; }
+
+.good-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #2d6a4f; margin-bottom: .5rem; }
+
+.tip-bad { display: flex; gap: .75rem; background: #fff5f5; border: 1.5px solid #fecaca; border-radius: 12px; padding: .65rem .9rem; margin-bottom: .4rem; font-size: .875rem; line-height: 1.65; color: var(–espresso); }
+
+.tip-good { display: flex; gap: .75rem; background: #f0fbf5; border: 1.5px solid #c3ecd5; border-radius: 12px; padding: .65rem .9rem; margin-bottom: .4rem; font-size: .875rem; line-height: 1.65; color: var(–espresso); }
+
+.tip-divider { height: 1px; background: var(–border); margin: .65rem 0; }
+
+.article-rule { background: linear-gradient(135deg, var(–caramel), var(–caramel-dark)); color: #fff; border-radius: 12px; padding: .9rem 1.1rem; font-size: .875rem; font-weight: 600; margin-top: .85rem; display: flex; align-items: center; gap: .6rem; }
+
+.formula-box { background: linear-gradient(135deg, var(–espresso), var(–espresso2)); border-radius: 18px; padding: 1.85rem; text-align: center; border: 2px solid rgba(196,133,90,.3); }
+
+.formula-cursive { font-family: ‘Satisfy’, cursive; font-size: 1rem; color: var(–caramel); display: block; margin-bottom: .75rem; }
+
+.formula-eq { font-family: ‘Playfair Display’, serif; font-size: 1.05rem; font-weight: 600; color: var(–cream); line-height: 2; font-style: italic; }
+
+.formula-eq .hi { color: #e8c9a0; }
+
+.formula-eq .result { font-size: 1.3em; color: var(–caramel); }
+
+/* ── RESPONSIVE ── */
+
+@media (max-width: 900px) {
+
+.nav-links { display: none; }
+
+.hamburger { display: flex; }
+
+.nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 66px 0 0 0; background: var(–cream); padding: 2rem 5vw; gap: 1.5rem; z-index: 199; border-top: 2px solid var(–border); }
+
+.nav-links.open a { font-size: 1.1rem; }
+
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+.fitness-grid { grid-template-columns: 1fr; }
+
+}
+
+@media (max-width: 540px) {
+
+.hero-stats { gap: 2rem; }
+
+.footer-grid { grid-template-columns: 1fr; }
+
+.founder-row { grid-template-columns: 1fr; }
+
+.tt-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav id="navbar">
+<a href="#hero" class="nav-logo">
+<div class="logo-dot"></div>
+
+    Lives<span>First</span> <span style="font-family:'Satisfy',cursive;font-size:.75rem;color:#c4855a;font-style:normal;margin-left:2px">✿</span>
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#articles">Articles</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#mental-health">Mental Health</a></li>
+<li><a href="#fitness">Fitness</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#chatbot" class="nav-cta">Ask AI ✿</a></li>
+</ul>
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<!-- HERO -->
+<section id="hero">
+<div class="hero-blob1"></div>
+<div class="hero-blob2"></div>
+<div class="hero-dots"></div>
+<div class="hero-inner">
+<div class="f1 hero-eyebrow">
+<div class="hero-eyebrow-line"></div>
+<span class="hero-eyebrow-text">est. 2024 · student-led</span>
+<div class="hero-eyebrow-line"></div>
+</div>
+<h1 class="f2 hero-heading">Health science<br><em>made real,</em><br>for real teens. ✿</h1>
+<p class="f3 hero-sub">No boring textbooks. No impossible standards. Just honest, research-backed health content — written by students who actually get it. 🌿</p>
+<div class="f4 hero-actions">
+<button onclick="openModal()" class="btn-primary">✿ Read Articles</button>
+<a href="#podcast" class="btn-secondary">🎙️ Our Podcast</a>
+</div>
+<div class="f4 hero-socials">
+<span>follow us ✿</span>
+<a href="https://www.instagram.com/livesfirst" target="_blank" rel="noopener" class="social-pill">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+
+        @livesfirst
+</a>
+<a href="https://www.tiktok.com/@livesfirst.org" target="_blank" rel="noopener" class="social-pill">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+
+        @livesfirst.org
+</a>
+</div>
+<div class="f5 hero-stats">
+<div><span class="stat-num">30+</span><span class="stat-label">🌍 Team Members</span></div>
+<div><span class="stat-num">12+</span><span class="stat-label">🗺️ Countries</span></div>
+<div><span class="stat-num">100%</span><span class="stat-label">📚 Evidence-Based</span></div>
+</div>
+</div>
+</section>
+<!-- ARTICLES -->
+<section id="articles">
+<div class="articles-dots"></div>
+<div class="section-inner" style="position:relative">
+<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.75rem">
+<div style="height:1px;width:30px;background:#c4855a"></div>
+<span style="font-family:'Satisfy',cursive;font-size:1rem;color:#c4855a">our content</span>
+</div>
+<h2 class="articles-heading">The stuff nobody teaches you in health class. ✿</h2>
+<p class="articles-sub">Tap any card to read the full article — real science, zero textbook energy.</p>
+<div class="tt-grid">
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#2d1b0e,#6b3a2a,#c4855a)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(196,133,90,.35);color:#fde8d8">Brain Science</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">🧠 Brain</span><div class="tt-title">Why anxiety isn't just 'worrying too much'</div></div>
+</button>
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#1a2744,#2e4a7a,#7ba7d4)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(123,167,212,.3);color:#dbeafe">Sleep</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">🌙 Sleep</span><div class="tt-title">Why you're so tired even after 8 hours</div></div>
+</button>
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#1a3320,#2d5e38,#6aad72)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(106,173,114,.3);color:#d1fae5">Nutrition</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">🌿 Food</span><div class="tt-title">Are carbs actually bad? The science says NO</div></div>
+</button>
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#3d2000,#7a4200,#d4844a)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(212,132,74,.3);color:#fef3c7">Fitness</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">🍊 Movement</span><div class="tt-title">What 20 mins of walking does to your brain</div></div>
+</button>
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#2d0a2e,#6b1f6e,#c678c8)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(198,120,200,.3);color:#fce7f3">Wellness</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">🌸 Mind</span><div class="tt-title">Dopamine isn't pleasure — it's motivation</div></div>
+</button>
+<button class="tt-card" onclick="openModal()">
+<div class="tt-bg" style="background:linear-gradient(160deg,#1a1a2e,#2d3561,#6872c4)"></div>
+<div class="tt-overlay"></div>
+<div class="tt-tag" style="background:rgba(104,114,196,.3);color:#e0e7ff">Phone</div>
+<div class="tt-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="tt-info"><span class="tt-topic">📱 Focus</span><div class="tt-title">Your phone habits are rewiring your brain daily</div></div>
+</button>
+</div>
+</div>
+</section>
+<!-- PODCAST -->
+<section id="podcast">
+<div class="podcast-inner">
+<span class="podcast-cursive">now playing ♪</span>
+<span class="podcast-icon">🎙️</span>
+<h2 class="podcast-heading">Lives Come First!</h2>
+<p class="podcast-desc">Our podcast — longer conversations, deeper dives into health science for teens. Real talk, real science. 🌿</p>
+<div class="podcast-badge">🎵 Search <strong>"Lives Come First"</strong> on Spotify</div>
+</div>
+</section>
+<!-- RESEARCH -->
+<section id="research">
+<div class="section-inner">
+<span class="section-stamp">our research ✿</span>
+<h2 class="research-heading">Real research. Real data. Real impact.</h2>
+<p class="research-sub">We conduct our own literature reviews, surveys, and data projects — published openly so you can learn and cite them.</p>
+<div class="research-item">
+<div class="research-icon" style="background:#f5e6d3">📊</div>
+<div>
+<span class="research-badge" style="background:#f5e6d3;color:#8b5a2b">Survey Study</span>
+<div class="research-title">Sleep Patterns and Academic Performance in High School Students</div>
+<div class="research-desc">A cross-sectional survey examining the correlation between nightly sleep duration and academic performance across multiple countries.</div>
+<div class="research-meta">📅 Coming Soon · 👤 LivesFirst Team · 🔖 In Progress</div>
+</div>
+</div>
+<div class="research-item">
+<div class="research-icon" style="background:#e8f5e9">🧬</div>
+<div>
+<span class="research-badge" style="background:#e8f5e9;color:#2d6a4f">Literature Review</span>
+<div class="research-title">Social Media Use and Adolescent Mental Health: A Systematic Review (2020–2025)</div>
+<div class="research-desc">Reviewing peer-reviewed studies on passive vs. active social media use and anxiety/depression rates in 13–19 year olds.</div>
+<div class="research-meta">📅 Coming Soon · 👤 Research Team · 🔖 In Progress</div>
+</div>
+</div>
+<div class="research-item">
+<div class="research-icon" style="background:#fef9c3">🍎</div>
+<div>
+<span class="research-badge" style="background:#fef9c3;color:#7a5c00">Data Report</span>
+<div class="research-title">Nutritional Gaps Among Teenagers: A Global Survey of Dietary Habits</div>
+<div class="research-desc">An international dietary survey analysing micronutrient intake across 12+ countries, connected to self-reported energy and mood.</div>
+<div class="research-meta">📅 Coming Soon · 👤 Nutrition Team · 🔖 Planning</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MENTAL HEALTH -->
+<section id="mental-health">
+<div class="section-inner">
+<span class="section-stamp">your mind matters ✿</span>
+<h2 class="mh-heading">Your brain is not "broken." Science can explain it.</h2>
+<p class="mh-sub">Understanding the biology behind what you feel makes it less scary — and more manageable. 🌸</p>
+<div class="mh-grid">
+<div class="mh-card"><span class="mh-icon">😰</span><div class="mh-title">Understanding Anxiety</div><div class="mh-desc">Anxiety is your fight-or-flight system misfiring for non-threats like exams. It's real, biological, and manageable.</div></div>
+<div class="mh-card"><span class="mh-icon">😔</span><div class="mh-title">Depression from a Science Lens</div><div class="mh-desc">Depression is a disruption in neurotransmitter balance — not a character flaw. Understanding this reduces stigma.</div></div>
+<div class="mh-card"><span class="mh-icon">😤</span><div class="mh-title">Stress vs. Burnout</div><div class="mh-desc">Short-term stress can be healthy. Chronic stress causes HPA axis overactivation. Burnout is physiological, not laziness.</div></div>
+<div class="mh-card"><span class="mh-icon">🫁</span><div class="mh-title">How Breathing Changes Your Brain</div><div class="mh-desc">Slow, deep breathing activates the parasympathetic nervous system, lowering heart rate and cortisol within minutes.</div></div>
+<div class="mh-card"><span class="mh-icon">🌙</span><div class="mh-title">Sleep & Mental Health</div><div class="mh-desc">During sleep your brain clears waste via the glymphatic system. Poor sleep is a major risk factor for anxiety and depression.</div></div>
+<div class="mh-card"><span class="mh-icon">🤝</span><div class="mh-title">The Power of Connection</div><div class="mh-desc">Loneliness triggers inflammatory responses linked to depression. Real human connection is one of the strongest protective factors.</div></div>
+</div>
+<div class="coping-box">
+<span class="section-stamp">science-backed strategies ✿</span>
+<h3 class="coping-heading">Coping Strategies That Actually Work</h3>
+<div class="coping-item"><span class="coping-num">01</span><span class="coping-text"><strong>Box Breathing (4-4-4-4):</strong> Inhale 4s → hold 4s → exhale 4s → hold 4s. Activates the parasympathetic system within 90 seconds.</span></div>
+<div class="coping-item"><span class="coping-num">02</span><span class="coping-text"><strong>Behavioral Activation:</strong> Do small enjoyable activities first — don't wait to 'feel motivated.' Proven more effective than the reverse.</span></div>
+<div class="coping-item"><span class="coping-num">03</span><span class="coping-text"><strong>5-4-3-2-1 Grounding:</strong> Name 5 things you see, 4 you hear, 3 you touch, 2 you smell, 1 you taste. Interrupts anxiety spirals immediately.</span></div>
+<div class="coping-item"><span class="coping-num">04</span><span class="coping-text"><strong>Sleep Consistency:</strong> Waking at the same time every day regulates your circadian rhythm more than sleep duration alone.</span></div>
+<div class="coping-item"><span class="coping-num">05</span><span class="coping-text"><strong>Exercise as Medicine:</strong> 20 mins of moderate exercise 3×/week has similar effects to antidepressants in several studies on mild depression.</span></div>
+</div>
+</div>
+</section>
+<!-- FITNESS -->
+<section id="fitness">
+<div class="section-inner">
+<span class="section-stamp">body & movement ✿</span>
+<h2 class="fitness-heading">Healthy looks different on everyone. <em>That's the science.</em></h2>
+<p class="fitness-sub">No crash diets. No six-pack obsession. Real, sustainable movement and nutrition. 🌿</p>
+<div class="fitness-hero-card">
+<div class="fitness-hero-dots"></div>
+<div class="fitness-hero-emoji">💪</div>
+<h3 class="fitness-hero-h">The Real Science of Weight</h3>
+<p class="fitness-hero-p">Leptin, ghrelin, genetics, sleep, and stress all play massive roles — it's not just calories in vs out. Sustainable change comes from building habits, not punishing yourself. 🌸</p>
+</div>
+<div class="fitness-grid">
+<div class="fitness-card"><span class="fitness-card-icon">🌿</span><div class="fitness-card-title">Meal Tips That Actually Work</div><div class="fitness-card-desc">Prioritise protein at every meal. Eat breakfast within 2 hours of waking to stabilise blood sugar and reduce cravings.</div></div>
+<div class="fitness-card"><span class="fitness-card-icon">🏃</span><div class="fitness-card-title">Workout Ideas for Beginners</div><div class="fitness-card-desc">3 days/week, 30-min sessions: 10 min walk + 20 min bodyweight. Progressive overload — not perfection — builds real fitness.</div></div>
+<div class="fitness-card"><span class="fitness-card-icon">🌙</span><div class="fitness-card-title">Recovery Is Where Growth Happens</div><div class="fitness-card-desc">Muscles grow during sleep, not during workouts. Muscle protein synthesis peaks 24–48 hours after training. Rest days are essential.</div></div>
+<div class="fitness-card"><span class="fitness-card-icon">🍊</span><div class="fitness-card-title">Understanding Calories</div><div class="fitness-card-desc">A deficit of 250–500 kcal/day leads to sustainable loss without tanking your metabolism. Slow and steady wins.</div></div>
+</div>
+<div class="myth-box">
+<span class="section-stamp">let's bust some myths ✿</span>
+<h3 class="myth-heading">Myth-Busting Corner</h3>
+<div class="myth-item"><span style="font-size:1.1rem;flex-shrink:0">❌</span><div><div class="myth-claim">"Carbs make you fat."</div><div class="myth-truth">✅ Truth: Excess total calories cause fat gain. Carbs are your brain's preferred fuel source!</div></div></div>
+<div class="myth-item"><span style="font-size:1.1rem;flex-shrink:0">❌</span><div><div class="myth-claim">"You need to work out every day."</div><div class="myth-truth">✅ Truth: Overtraining raises cortisol and increases injury risk. 3–5 quality sessions beat 7 rushed ones.</div></div></div>
+<div class="myth-item"><span style="font-size:1.1rem;flex-shrink:0">❌</span><div><div class="myth-claim">"Skipping breakfast speeds up weight loss."</div><div class="myth-truth">✅ Truth: For most teens, skipping breakfast increases cravings and leads to overeating later.</div></div></div>
+<div class="myth-item"><span style="font-size:1.1rem;flex-shrink:0">❌</span><div><div class="myth-claim">"Supplements are necessary."</div><div class="myth-truth">✅ Truth: Whole foods provide most nutrients. Fix your diet first — always.</div></div></div>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+<div class="section-inner">
+<span class="section-stamp">who we are ✿</span>
+<h2 class="about-heading">We're students who wanted better health content.</h2>
+<p class="about-sub">So we made it ourselves. LivesFirst bridges academic research and real teen life. 🌍</p>
+<div class="postcard-border">
+<span class="mission-cursive">our mission ✿</span>
+<h3 class="mission-heading">Why LivesFirst Exists</h3>
+<p class="mission-text">We believe teenagers deserve access to accurate, engaging, and non-judgmental health information. LivesFirst combines real science with a voice that doesn't talk down to you. We're a global team of students from over 12 countries, united by a shared belief that health education should be accessible, relatable, and evidence-based. 🌸</p>
+</div>
+<span class="team-section-label">founder & co-founders ✿</span>
+<div class="founders-table">
+<div class="founder-row"><span class="founder-name">Fathima Abdul Fathah</span><span class="founder-role">Founder ✿</span></div>
+<div class="founder-row"><span class="founder-name">Eshal Bilal</span><span class="founder-role">Co-Founder ✿</span></div>
+<div class="founder-row"><span class="founder-name">Catherine Varghese</span><span class="founder-role">Co-Founder ✿</span></div>
+</div>
+<span class="team-section-label">heads ✿</span>
+<div class="name-tags" style="margin-bottom:2rem">
+<div class="name-tag">Melanie Guajardo</div>
+<div class="name-tag">Zainab Mahmed</div>
+<div class="name-tag">Dana Omar</div>
+<div class="name-tag">Eshal Bilal</div>
+<div class="name-tag">Catherine Varghese</div>
+<div class="name-tag">Abeeha Waqas</div>
+</div>
+<span class="team-section-label">main team ✿</span>
+<div class="name-tags">
+<div class="name-tag muted">Bianka</div><div class="name-tag muted">Samar</div><div class="name-tag muted">Lisa Diira</div>
+<div class="name-tag muted">Abeeha Waqas</div><div class="name-tag muted">Eshal Bilal</div><div class="name-tag muted">Dana Omar</div>
+<div class="name-tag muted">Fleur Fonseca</div><div class="name-tag muted">Emine Ebrar</div><div class="name-tag muted">Sargun Walia</div>
+<div class="name-tag muted">Kirtana Ramprashad</div><div class="name-tag muted">Lelentle Pule</div><div class="name-tag muted">Aleena Godihal</div>
+<div class="name-tag muted">Nayla Salam</div><div class="name-tag muted">Pedro J. Correa</div><div class="name-tag muted">Melanie Guajardo</div>
+<div class="name-tag muted">Nouran Amari</div>
+</div>
+</div>
+</section>
+<!-- FOLLOW BANNER -->
+<div class="follow-banner">
+<div class="follow-banner-dots"></div>
+<span class="follow-cursive">stay connected ✿</span>
+<h2 class="follow-heading">Follow LivesFirst 🌿</h2>
+<p class="follow-sub">Daily health content — the science your school never taught you.</p>
+<div class="follow-btns">
+<a href="https://www.instagram.com/livesfirst" target="_blank" rel="noopener" class="follow-btn">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+
+      Instagram · @livesfirst
+</a>
+<a href="https://www.tiktok.com/@livesfirst.org" target="_blank" rel="noopener" class="follow-btn">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+
+      TikTok · @livesfirst.org
+</a>
+</div>
+</div>
+<!-- CHATBOT -->
+<section id="chatbot">
+<div class="chatbot-dots"></div>
+<div class="chatbot-inner">
+<span class="chatbot-cursive">ask anything ✿</span>
+<h2 class="chatbot-heading">Ask the LivesFirst AI</h2>
+<p class="chatbot-sub">Science-based answers to your health questions. No judgment, no jargon. 🌸</p>
+<div class="chat-window">
+<div class="chat-messages" id="chatMessages">
+<div class="msg-bot">
+<span class="bot-label">LivesFirst AI ✿</span>
+<div style="font-size:.875rem;line-height:1.65;color:#2c1a0e">Hello lovely! 🌸 I'm the LivesFirst health assistant. Ask me anything about sleep, mental health, nutrition, or fitness!</div>
+</div>
+</div>
+<div class="chat-suggestions">
+<button class="chip" onclick="suggestQ('Why am I always tired?')">Why am I always tired?</button>
+<button class="chip" onclick="suggestQ('How do I reduce anxiety?')">How do I reduce anxiety?</button>
+<button class="chip" onclick="suggestQ('Is skipping breakfast bad?')">Is skipping breakfast bad?</button>
+<button class="chip" onclick="suggestQ('How much sleep do teens need?')">How much sleep do teens need?</button>
+</div>
+<div class="chat-input-row">
+<input class="chat-input" id="chatInput" type="text" placeholder="Ask a health question... 🌿" maxlength="300" autocomplete="off">
+<button class="chat-send" onclick="sendChat()">✿</button>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div>
+<a href="#hero" class="footer-logo">
+<div class="footer-logo-dot"></div>
+
+        Lives<span>First</span>
+<span style="font-family:'Satisfy',cursive;font-size:.75rem;font-style:normal">✿</span>
+</a>
+<p class="footer-desc">Student-led health science for teenagers. Evidence-based, honest, and in a language that actually makes sense.</p>
+<div class="footer-social-links">
+<a href="https://www.instagram.com/livesfirst" target="_blank" rel="noopener" class="footer-social-link">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+</a>
+<a href="https://www.tiktok.com/@livesfirst.org" target="_blank" rel="noopener" class="footer-social-link">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+</a>
+</div>
+</div>
+<div>
+<div class="footer-col-h">Content</div>
+<a href="#articles" class="footer-link">Articles</a>
+<a href="#research" class="footer-link">Research</a>
+<a href="#mental-health" class="footer-link">Mental Health</a>
+<a href="#fitness" class="footer-link">Fitness</a>
+</div>
+<div>
+<div class="footer-col-h">Connect</div>
+<a href="https://www.instagram.com/livesfirst" target="_blank" rel="noopener" class="footer-link">Instagram</a>
+<a href="https://www.tiktok.com/@livesfirst.org" target="_blank" rel="noopener" class="footer-link">TikTok</a>
+<a href="#chatbot" class="footer-link">AI Health Q&A</a>
+</div>
+</div>
+<div class="footer-bottom">© 2026 LivesFirst ✿ All content is informational and not medical advice.</div>
+</footer>
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="articleModal" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<div class="modal-header">
+<div class="modal-header-dots"></div>
+<div class="modal-emoji">🧠</div>
+<button class="modal-close" onclick="closeModal()">✕</button>
+<span class="modal-tag">featured article ✿</span>
+<div class="modal-title">Your Brain Is Your Main Weapon — Student Health Guide</div>
+<div class="modal-meta">By LivesFirst Team · 5 min read 🌿</div>
+</div>
+<div class="modal-body">
+<!-- 01 -->
+<div class="article-card" style="border:2px solid #d4956a">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#f5e6d3;border:1.5px solid #d4956a">🧠</div>
+<div><div class="article-num">01</div><div class="article-title">Your Brain Is Your Main Weapon</div></div>
+</div>
+<p class="article-intro">Think of your brain like a vintage camera — it needs the right conditions to capture life beautifully:</p>
+<div class="warn-label">⚠️ Watch out:</div>
+<div class="tip-bad"><span>🔋</span><span>No sleep = low battery</span></div>
+<div class="tip-bad"><span>🐌</span><span>Junk food = laggy performance</span></div>
+<div class="tip-bad"><span>📱🔥</span><span>Too much scrolling = overheating</span></div>
+<div class="tip-divider"></div>
+<div class="good-label">✅ Do this:</div>
+<div class="tip-good"><span>😴</span><span>Sleep 7–9 hours — memory actually improves during sleep</span></div>
+<div class="tip-good"><span>💧</span><span>Drink water — your brain works slower when dehydrated</span></div>
+<div class="article-rule">✿ Keep it running: sleep + water = brain at full power</div>
+</div>
+<!-- 02 -->
+<div class="article-card" style="border:2px solid #f0b866">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#fef3e2;border:1.5px solid #f0b866">🍊</div>
+<div><div class="article-num">02</div><div class="article-title">Food = Fuel, Not Just Taste</div></div>
+</div>
+<p class="article-intro">You don't need a perfect diet, just avoid the extremes.</p>
+<div class="good-label">✅ Good for you:</div>
+<div class="tip-good"><span>🥚</span><span>Eggs, fruits, nuts, rice, dal, yogurt</span></div>
+<div class="tip-good"><span>🏡</span><span>Simple home food = underrated superpower</span></div>
+<div class="tip-divider"></div>
+<div class="warn-label">⚠️ Be careful:</div>
+<div class="tip-bad"><span>🍟</span><span>Too many chips, soft drinks, instant noodles</span></div>
+<div class="tip-bad"><span>😵</span><span>They give energy → then sudden crash</span></div>
+<div class="article-rule">✿ 80% nourishing food + 20% fun food = perfect balance</div>
+</div>
+<!-- 03 -->
+<div class="article-card" style="border:2px solid #81c784">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#e8f5e9;border:1.5px solid #81c784">🌿</div>
+<div><div class="article-num">03</div><div class="article-title">Movement = Energy Boost (Not Punishment)</div></div>
+</div>
+<p class="article-intro">You don't need a gym. Just move your body:</p>
+<div class="good-label">✅ Try these:</div>
+<div class="tip-good"><span>🚶‍♀️</span><span>Walk more — even 10 mins counts</span></div>
+<div class="tip-good"><span>⚽</span><span>Play any sport you enjoy</span></div>
+<div class="tip-good"><span>💃</span><span>Dancing in your room absolutely counts!</span></div>
+<div class="article-rule">✿ 20–30 mins daily = better mood + sharper focus</div>
+</div>
+<!-- 04 -->
+<div class="article-card" style="border:2px solid #9fa8da">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#e8eaf6;border:1.5px solid #9fa8da">🌙</div>
+<div><div class="article-num">04</div><div class="article-title">Sleep Is Not Wasting Time</div></div>
+</div>
+<p class="article-intro">This is where most students get it wrong:</p>
+<div class="warn-label">⚠️ Study tired:</div>
+<div class="tip-bad"><span>❌</span><span>You forget faster</span></div>
+<div class="tip-bad"><span>❌</span><span>Everything takes longer to learn</span></div>
+<div class="tip-divider"></div>
+<div class="good-label">✅ Sleep well:</div>
+<div class="tip-good"><span>✅</span><span>Memory consolidates overnight</span></div>
+<div class="tip-good"><span>✅</span><span>Wake up sharper & focused</span></div>
+<div class="article-rule">✿ Late-night scrolling is literally your biggest enemy</div>
+</div>
+<!-- 05 -->
+<div class="article-card" style="border:2px solid #f48fb1">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#fce4ec;border:1.5px solid #f48fb1">📱</div>
+<div><div class="article-num">05</div><div class="article-title">Phone Control = Life Control</div></div>
+</div>
+<p class="article-intro">Not 'never use your phone' — that's unrealistic. Instead:</p>
+<div class="good-label">✅ Do this:</div>
+<div class="tip-good"><span>📚</span><span>Study first → then reward yourself with phone time</span></div>
+<div class="tip-good"><span>🌅</span><span>Don't start mornings scrolling</span></div>
+<div class="tip-good"><span>🌙</span><span>Put it away 30 mins before sleep</span></div>
+</div>
+<!-- 06 -->
+<div class="article-card" style="border:2px solid #ce93d8">
+<div class="article-card-header">
+<div class="article-icon-box" style="background:#f3e5f5;border:1.5px solid #ce93d8">🌸</div>
+<div><div class="article-num">06</div><div class="article-title">Mental Health Matters Too</div></div>
+</div>
+<p class="article-intro">Feeling stressed sometimes = completely normal. But:</p>
+<div class="good-label">✅ Remember:</div>
+<div class="tip-good"><span>🗣️</span><span>Talk to someone you actually trust</span></div>
+<div class="tip-good"><span>🤝</span><span>Don't bottle everything up inside</span></div>
+<div class="tip-good"><span>🧘</span><span>Rest is productive — your brain needs breaks</span></div>
+</div>
+<!-- Formula -->
+<div class="formula-box">
+<span class="formula-cursive">the simple formula ✿</span>
+<div class="formula-eq">
+<span class="hi">Sleep</span> + <span class="hi">Eat Well</span> + <span class="hi">Move</span> + <span class="hi">Control Phone</span><br>
+
+          = <span class="result">Top Performance 🏆</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+
+// NAV
+
+const hamburger = document.getElementById('hamburger');
+
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+window.addEventListener('scroll', () => {
+
+  document.getElementById('navbar').style.boxShadow = window.scrollY > 30 ? '0 2px 20px rgba(44,26,14,.08)' : '';
+
+});
+
+// MODAL
+
+function openModal() {
+
+  document.getElementById('articleModal').classList.add('open');
+
+  document.body.style.overflow = 'hidden';
+
+}
+
+function closeModal() {
+
+  document.getElementById('articleModal').classList.remove('open');
+
+  document.body.style.overflow = '';
+
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// CHATBOT
+
+const chatMessagesEl = document.getElementById('chatMessages');
+
+const chatInputEl = document.getElementById('chatInput');
+
+chatInputEl.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+function suggestQ(q) { chatInputEl.value = q; sendChat(); }
+
+function addMsg(text, type) {
+
+  const div = document.createElement('div');
+
+  div.className = type === 'bot' ? 'msg-bot' : 'msg-user';
+
+  if (type === 'bot') {
+
+    div.innerHTML = `<span class="bot-label">LivesFirst AI ✿</span><div style="font-size:.875rem;line-height:1.65;color:#2c1a0e">${text}</div>`;
+
+  } else {
+
+    div.style.cssText = 'font-size:.875rem;line-height:1.65;';
+
+    div.textContent = text;
+
+    div.className = 'msg-user';
+
+  }
+
+  chatMessagesEl.appendChild(div);
+
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+}
+
+function showTyping() {
+
+  const div = document.createElement('div');
+
+  div.className = 'typing'; div.id = 'typing';
+
+  div.innerHTML = '<span></span><span></span><span></span>';
+
+  chatMessagesEl.appendChild(div);
+
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+}
+
+function removeTyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
+
+async function sendChat() {
+
+  const q = chatInputEl.value.trim();
+
+  if (!q) return;
+
+  chatInputEl.value = '';
+
+  addMsg(q, 'user');
+
+  showTyping();
+
+  try {
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+
+      method: 'POST',
+
+      headers: { 'Content-Type': 'application/json' },
+
+      body: JSON.stringify({
+
+        model: 'claude-sonnet-4-20250514',
+
+        max_tokens: 800,
+
+        system: 'You are the LivesFirst AI, a warm and friendly teen health assistant with a cute, encouraging tone. Answer health questions clearly in language a 15-year-old understands. Keep answers to 3–4 sentences. Always suggest seeing a professional for serious concerns. Never diagnose. Add a small encouraging emoji at the end.',
+
+        messages: [{ role: 'user', content: q }]
+
+      })
+
+    });
+
+    const data = await res.json();
+
+    removeTyping();
+
+    addMsg(data?.content?.[0]?.text || 'Something went wrong, try again! 🌸', 'bot');
+
+  } catch {
+
+    removeTyping();
+
+    addMsg('Connection issue — try again in a sec! 🌿', 'bot');
+
+  }
+
+}
+</script>
+</body>
+</html>
+ 
